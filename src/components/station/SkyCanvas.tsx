@@ -135,17 +135,17 @@ export function SkyCanvas({ sunRef, moonRef, moonLitPathRef }: SkyCanvasProps) {
 			</div>
 
 			<div className="horizon-cumulus cumulus-right">
-				<svg viewBox="0 0 680 420" fill="none">
+				<svg viewBox="0 0 680 460" fill="none">
 					<title>Nuvens no horizonte</title>
 					<path
 						className="cloud-svg-shade"
-						d="M140,420 C120,360 175,310 230,315 C245,255 315,220 380,235 C415,155 510,125 585,155 C625,115 680,130 680,130 L680,420 Z"
+						d="M680,125 C625,112 565,132 525,175 C445,145 345,172 315,245 C245,232 175,268 155,325 C105,322 70,362 95,402 C135,432 205,425 245,405 C305,452 405,455 465,412 C525,445 605,428 645,382 C662,388 672,380 680,372 Z"
 						fill="var(--cumulus-shade, #B8E7FA)"
 						opacity="0.78"
 					/>
 					<path
 						className="cloud-svg-body"
-						d="M80,420 C65,365 115,320 175,325 C195,260 270,225 335,245 C365,150 475,105 565,135 C610,85 680,95 680,95 L680,420 Z"
+						d="M680,95 C615,82 555,105 515,152 C430,118 325,148 295,225 C220,210 145,248 125,310 C70,308 42,355 75,392 C115,418 188,408 232,388 C295,436 398,438 462,394 C525,428 608,410 648,364 C664,370 673,360 680,350 Z"
 						fill="var(--cumulus-body, #FFFFFF)"
 						opacity="0.96"
 					/>
@@ -153,13 +153,19 @@ export function SkyCanvas({ sunRef, moonRef, moonLitPathRef }: SkyCanvasProps) {
 			</div>
 
 			<div className="horizon-cumulus cumulus-left">
-				<svg viewBox="0 0 500 260" fill="none">
+				<svg viewBox="0 0 500 320" fill="none">
 					<title>Nuvens no horizonte</title>
 					<path
+						className="cloud-svg-shade"
+						d="M0,105 C62,92 122,125 148,165 C205,142 275,165 305,212 C365,195 435,222 442,265 C430,295 375,305 330,285 C285,318 195,318 148,282 C95,308 32,292 0,262 Z"
+						fill="var(--cumulus-shade, #B8E7FA)"
+						opacity="0.72"
+					/>
+					<path
 						className="cloud-svg-body"
-						d="M0,120 C55,110 110,140 135,175 C185,155 250,175 275,215 C330,195 410,215 445,260 L0,260 Z"
+						d="M0,88 C58,76 116,108 142,148 C198,125 268,148 296,194 C355,178 424,204 430,246 C418,274 365,284 322,265 C278,296 190,296 144,262 C92,286 30,270 0,242 Z"
 						fill="var(--cumulus-body, #FFFFFF)"
-						opacity="0.88"
+						opacity="0.92"
 					/>
 				</svg>
 			</div>

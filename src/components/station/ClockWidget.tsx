@@ -16,7 +16,6 @@ interface ClockWidgetProps {
 
 export function ClockWidget({
 	widgetRef,
-	periodLabel,
 	digitalTime,
 	isDrawerOpen,
 	lunarPhase,
@@ -25,7 +24,7 @@ export function ClockWidget({
 	onToggleDrawer,
 	onScrubTime,
 	onSyncWithPC,
-}: ClockWidgetProps) {
+}: Omit<ClockWidgetProps, "periodLabel"> & { periodLabel?: string }) {
 	return (
 		<aside className="ghibli-clock-widget" ref={widgetRef} aria-label="Relógio e Controle do Céu">
 			<div className="clock-header-bar">
@@ -35,7 +34,6 @@ export function ClockWidget({
 					onClick={onToggleDrawer}
 					title="Clique para alterar o horário do dia"
 				>
-					<span className="clock-poetic-phrase">{periodLabel}</span>
 					<span className="clock-ghibli-time">{digitalTime}</span>
 				</button>
 

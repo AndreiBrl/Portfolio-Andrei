@@ -64,6 +64,21 @@ export function FloatingProjectsSection() {
 						<article
 							key={card.id}
 							className={`ghibli-arch-flip-scene${isFlipped ? " is-flipped" : ""}`}
+							onClick={() => toggleCard(card.id)}
+							onKeyDown={(e) => {
+								if (e.key === "Enter" || e.key === " ") {
+									e.preventDefault();
+									toggleCard(card.id);
+								}
+							}}
+							role="button"
+							tabIndex={0}
+							aria-pressed={isFlipped}
+							aria-label={
+								isFlipped
+									? `${data.title} — clique para voltar`
+									: `${data.title} — clique para ver detalhes`
+							}
 						>
 							<div className="ghibli-arch-flipper">
 								{/* FRENTE DA CARTA */}
@@ -93,7 +108,10 @@ export function FloatingProjectsSection() {
 											<button
 												type="button"
 												className="arch-btn-more"
-												onClick={() => toggleCard(card.id)}
+												onClick={(e) => {
+													e.stopPropagation();
+													toggleCard(card.id);
+												}}
 											>
 												Ver mais →
 											</button>
@@ -101,11 +119,19 @@ export function FloatingProjectsSection() {
 									</div>
 								</div>
 
-								{/* VERSO DA CARTA (Conteúdo curvado no topo do arco, sem repetir frente) */}
+								{/* VERSO DA CARTA (Sem títulos de seção como Especialidades, todo clicável) */}
 								<div className="arch-face arch-face-back">
-									<div className="arch-inner-border arch-back-border">
-										{data.mediaType === "youtube" ? (
-											<div className="arch-back-video">
+									<div
+										className={`arch-inner-border arch-back-border${
+											data.mediaType !== "youtube" ? " no-video-top" : ""
+										}`}
+									>
+										{data.mediaType === "youtube" && (
+											<div
+												className="arch-back-video"
+												onClick={(e) => e.stopPropagation()}
+												onKeyDown={(e) => e.stopPropagation()}
+											>
 												<iframe
 													src={data.mediaSrc}
 													title={data.mediaAlt}
@@ -113,16 +139,9 @@ export function FloatingProjectsSection() {
 													allowFullScreen
 												/>
 											</div>
-										) : (
-											<div className="arch-back-top-crest">
-												<span className="arch-back-crest-title">✦ {data.featuresTitle}</span>
-											</div>
 										)}
 
 										<div className="arch-back-features">
-											{data.mediaType === "youtube" && (
-												<span className="arch-back-section-title">✦ {data.featuresTitle}</span>
-											)}
 											<ul className="arch-back-list">
 												{data.features.map((f) => (
 													<li key={f.label}>
@@ -146,6 +165,7 @@ export function FloatingProjectsSection() {
 														target="_blank"
 														rel="noreferrer"
 														className="arch-btn-more"
+														onClick={(e) => e.stopPropagation()}
 													>
 														{data.siteLabel}
 													</a>
@@ -158,6 +178,7 @@ export function FloatingProjectsSection() {
 														className="btn-icon-git"
 														title="GitHub"
 														aria-label="GitHub"
+														onClick={(e) => e.stopPropagation()}
 													>
 														<img src="/img/github.png" alt="GitHub" />
 													</a>
@@ -167,7 +188,10 @@ export function FloatingProjectsSection() {
 											<button
 												type="button"
 												className="arch-btn-back"
-												onClick={() => toggleCard(card.id)}
+												onClick={(e) => {
+													e.stopPropagation();
+													toggleCard(card.id);
+												}}
 											>
 												↺ Voltar
 											</button>

@@ -667,9 +667,11 @@ body {
 	align-items: stretch;
 }
 
-/* Cena 3D da Carta em Arco (auto-dimensionada por CSS Grid para nada vazar) */
+/* Cena 3D da Carta em Arco (todo o arco clicável + auto-dimensionada) */
 .ghibli-arch-flip-scene {
 	perspective: 1400px;
+	cursor: pointer;
+	outline: none;
 }
 
 .ghibli-arch-flipper {
@@ -854,6 +856,10 @@ body {
 	gap: 0.75rem;
 	text-align: left;
 	align-items: stretch;
+}
+
+.arch-back-border.no-video-top {
+	padding-top: 54px;
 }
 
 /* Vídeo no verso com topo curvado acompanhando perfeitamente o arco interno */
@@ -1351,7 +1357,7 @@ body {
 	}
 
 	.hero-projects-anchor {
-		bottom: 4.5vh;
+		bottom: 11.5vh;
 	}
 
 	.hero-projects-title {
