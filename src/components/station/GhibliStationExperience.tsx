@@ -1,8 +1,6 @@
 "use client";
 
-import gsap from "gsap";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ProjectId } from "@/data/ghibliStation";
 import {
 	type LunarPhaseInfo,
 	buildMoonSvgPath,
@@ -11,7 +9,6 @@ import {
 	getRealLunarPhase,
 } from "@/lib/astronomy";
 import { ClockWidget } from "./ClockWidget";
-import { CloudModal } from "./CloudModal";
 import { FloatingProjectsSection } from "./FloatingProjectsSection";
 import { SkyCanvas } from "./SkyCanvas";
 import { SkyIdentity } from "./SkyIdentity";
@@ -23,9 +20,6 @@ export function GhibliStationExperience() {
 	const moonLitPathRef = useRef<SVGPathElement>(null);
 	const clockWidgetRef = useRef<HTMLElement>(null);
 
-	const cloudOverlayRef = useRef<HTMLDivElement>(null);
-	const cloudDialogRef = useRef<HTMLDivElement>(null);
-
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 	const [isSyncedWithPC, setIsSyncedWithPC] = useState(true);
 	const [scrubberMinutes, setScrubberMinutes] = useState(12 * 60);
@@ -33,17 +27,9 @@ export function GhibliStationExperience() {
 	const [periodLabel, setPeriodLabel] = useState("Tarde na estação");
 	const [lunarPhase, setLunarPhase] = useState<LunarPhaseInfo>(() => getRealLunarPhase(new Date()));
 
-	const [activeProjectId, setActiveProjectId] = useState<ProjectId | null>(null);
-	const [isCloudOpen, setIsCloudOpen] = useState(false);
-
 	const stateRef = useRef({
-		isCloudOpen: false,
 		isSyncedWithPC: true,
 	});
-
-	useEffect(() => {
-		stateRef.current.isCloudOpen = isCloudOpen;
-	}, [isCloudOpen]);
 
 	useEffect(() => {
 		stateRef.current.isSyncedWithPC = isSyncedWithPC;
@@ -185,115 +171,6 @@ export function GhibliStationExperience() {
 		);
 	};
 
-	const handleOpenProject = useCallback(
-		(projectId: ProjectId, originEl: HTMLElement | null) => {
-			stateRef.current.isCloudOpen = true;
-			setIsCloudOpen(true);
-			setActiveProjectId(projectId);
-
-			const overlayEl = cloudOverlayRef.current;
-			const dialogEl = cloudDialogRef.current;
-			if (!overlayEl || !dialogEl) return;
-
-			const signRect = originEl?.getBoundingClientRect();
-			const startX = signRect
-				? signRect.left + signRect.width / 2 - window.innerWidth / 2
-				: 0;
-			const startY = signRect
-				? signRect.top + signRect.height / 2 - window.innerHeight / 2
-				: 0;
-
-			gsap.killTweensOf([overlayEl, dialogEl]);
-			gsap.to(overlayEl, {
-				opacity: 1,
-				duration: 0.35,
-				ease: "power2.out",
-			});
-
-			const isMobileSheet = window.innerWidth <= 768;
-			if (isMobileSheet) {
-				gsap.fromTo(
-					dialogEl,
-					{ x: 0, yPercent: 100, y: 0, scale: 1, opacity: 1 },
-					{ x: 0, yPercent: 0, y: 0, scale: 1, opacity: 1, duration: 0.46, ease: "power3.out" },
-				);
-			} else {
-				gsap.fromTo(
-					dialogEl,
-					{
-						x: startX * 0.45,
-						y: startY * 0.55,
-						yPercent: 0,
-						scale: 0.22,
-						opacity: 0,
-					},
-					{
-						x: 0,
-						y: 0,
-						yPercent: 0,
-						scale: 1,
-						opacity: 1,
-						duration: 0.72,
-						ease: "back.out(1.25)",
-					},
-				);
-			}
-		},
-		[],
-	);
-
-	const handleCloseCloud = useCallback(() => {
-		if (!stateRef.current.isCloudOpen) return;
-		stateRef.current.isCloudOpen = false;
-
-		const overlayEl = cloudOverlayRef.current;
-		const dialogEl = cloudDialogRef.current;
-		if (!overlayEl || !dialogEl) {
-			setIsCloudOpen(false);
-			setActiveProjectId(null);
-			return;
-		}
-
-		gsap.killTweensOf([overlayEl, dialogEl]);
-
-		const isMobileSheet = window.innerWidth <= 768;
-		if (isMobileSheet) {
-			gsap.to(dialogEl, {
-				yPercent: 100,
-				duration: 0.34,
-				ease: "power3.in",
-			});
-		} else {
-			gsap.to(dialogEl, {
-				y: -30,
-				scale: 0.82,
-				opacity: 0,
-				duration: 0.34,
-				ease: "power2.in",
-			});
-		}
-
-		gsap.to(overlayEl, {
-			opacity: 0,
-			duration: 0.36,
-			ease: "power2.inOut",
-			onComplete: () => {
-				setIsCloudOpen(false);
-				setActiveProjectId(null);
-			},
-		});
-	}, []);
-
-	useEffect(() => {
-		const handleKeyDown = (e: KeyboardEvent) => {
-			if (e.key === "Escape" && stateRef.current.isCloudOpen) {
-				handleCloseCloud();
-			}
-		};
-		window.addEventListener("keydown", handleKeyDown);
-		return () => window.removeEventListener("keydown", handleKeyDown);
-	}, [handleCloseCloud]);
-
 	return (
 		<main className="ghibli-world">
 			{/* Campo de estrelas contínuo que atravessa todo o céu e o universo sem quebras */}
@@ -329,19 +206,8 @@ export function GhibliStationExperience() {
 				</a>
 			</section>
 
-			{/* Continuação do Céu descendo para o Universo + Projetos Flutuantes Estilo Ghibli */}
-			<FloatingProjectsSection
-				activeProjectId={activeProjectId}
-				onOpenProject={handleOpenProject}
-			/>
-
-			<CloudModal
-				overlayRef={cloudOverlayRef}
-				dialogRef={cloudDialogRef}
-				isOpen={isCloudOpen}
-				projectId={activeProjectId}
-				onClose={handleCloseCloud}
-			/>
+			{/* Continuação do Céu descendo para o Universo + Cartas em Arco Giratórias */}
+			<FloatingProjectsSection />
 		</main>
 	);
 }
