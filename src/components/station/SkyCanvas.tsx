@@ -1,17 +1,14 @@
 import type { RefObject } from "react";
 
 interface SkyCanvasProps {
-	starsFieldRef: RefObject<HTMLDivElement>;
 	sunRef: RefObject<HTMLDivElement>;
 	moonRef: RefObject<HTMLDivElement>;
 	moonLitPathRef: RefObject<SVGPathElement>;
 }
 
-export function SkyCanvas({ starsFieldRef, sunRef, moonRef, moonLitPathRef }: SkyCanvasProps) {
+export function SkyCanvas({ sunRef, moonRef, moonLitPathRef }: SkyCanvasProps) {
 	return (
 		<div className="sky-canvas" aria-hidden="true">
-			<div className="stars-field" ref={starsFieldRef} />
-
 			<div className="celestial-layer">
 				<div className="celestial-sun" ref={sunRef}>
 					<div className="sun-halo" />

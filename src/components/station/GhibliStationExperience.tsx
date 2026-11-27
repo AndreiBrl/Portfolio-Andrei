@@ -123,15 +123,17 @@ export function GhibliStationExperience() {
 	useEffect(() => {
 		const starsContainer = starsFieldRef.current;
 		if (starsContainer && starsContainer.children.length === 0) {
-			for (let i = 0; i < 110; i++) {
+			for (let i = 0; i < 200; i++) {
 				const star = document.createElement("div");
 				star.className = "star-dot";
-				const size = Math.random() * 2.4 + 1.1;
+				const isBright = i % 7 === 0;
+				const size = isBright ? Math.random() * 2.4 + 1.8 : Math.random() * 1.6 + 0.8;
 				star.style.width = `${size.toFixed(1)}px`;
 				star.style.height = `${size.toFixed(1)}px`;
 				star.style.left = `${(Math.random() * 98 + 1).toFixed(2)}%`;
-				star.style.top = `${(Math.random() * 96 + 2).toFixed(2)}%`;
-				star.style.animationDelay = `${(Math.random() * 4).toFixed(2)}s`;
+				star.style.top = `${(Math.random() * 98 + 1).toFixed(2)}%`;
+				star.style.animationDelay = `${(Math.random() * 4.5).toFixed(2)}s`;
+				if (isBright) star.classList.add("is-bright");
 				starsContainer.appendChild(star);
 			}
 		}
@@ -294,10 +296,13 @@ export function GhibliStationExperience() {
 
 	return (
 		<main className="ghibli-world">
+			{/* Campo de estrelas contínuo que atravessa todo o céu e o universo sem quebras */}
+			<div className="stars-field-global" ref={starsFieldRef} aria-hidden="true" />
+			<div className="universe-nebula-glow" aria-hidden="true" />
+
 			{/* Primeira Tela: Céu Ghibli Completo (Sol, Lua, Rastros, Gaivotas, Nuvens, Nome e Relógio) */}
 			<section className="sky-hero-stage">
 				<SkyCanvas
-					starsFieldRef={starsFieldRef}
 					sunRef={sunRef}
 					moonRef={moonRef}
 					moonLitPathRef={moonLitPathRef}
@@ -318,13 +323,13 @@ export function GhibliStationExperience() {
 					onSyncWithPC={handleSyncWithPC}
 				/>
 
-				{/* Chamada sutil para descer para os Projetos */}
-				<a href="#projetos" className="hero-scroll-cue" aria-label="Rolar para projetos">
-					<span>PROJETOS</span>
+				{/* Único título PROJETOS no mesmo estilo do nome, indicando que há mais ao rolar */}
+				<a href="#projetos" className="hero-projects-anchor" aria-label="Rolar para projetos">
+					<span className="cloud-signature-name hero-projects-title">PROJETOS</span>
 					<svg
 						viewBox="0 0 24 24"
-						width="18"
-						height="18"
+						width="22"
+						height="22"
 						fill="none"
 						stroke="currentColor"
 						strokeWidth="2.5"

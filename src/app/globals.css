@@ -52,7 +52,7 @@ body {
 }
 
 /* ==========================================================================
-   MUNDO CONTÍNUO: CÉU 24H -> DESCIDA PARA O UNIVERSO ESTRELADO
+   MUNDO CONTÍNUO: CÉU 24H -> DESCIDA IMPERCEPTÍVEL PARA O UNIVERSO ESTRELADO
    ========================================================================== */
 .ghibli-world {
 	position: relative;
@@ -62,14 +62,66 @@ body {
 	background: linear-gradient(
 		180deg,
 		var(--sky-zenith) 0%,
-		var(--sky-mid) 28%,
-		var(--sky-horizon) 47%,
-		var(--ocean-deep) 60%,
-		#132a52 74%,
-		#0a1630 88%,
-		#060c1c 100%
+		var(--sky-mid) 26%,
+		var(--sky-horizon) 44%,
+		var(--ocean-surface) 52%,
+		var(--ocean-deep) 59%,
+		#1b4578 68%,
+		#0f2447 78%,
+		#09142b 89%,
+		#050a18 100%
 	);
 	transition: background 0.25s linear;
+}
+
+/* Campo de estrelas contínuo que atravessa todo o céu e o universo sem quebras */
+.stars-field-global {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 1;
+	-webkit-mask-image: linear-gradient(
+		180deg,
+		rgba(0, 0, 0, var(--night-opacity)) 0%,
+		rgba(0, 0, 0, var(--night-opacity)) 42%,
+		rgba(0, 0, 0, 0.35) 56%,
+		rgba(0, 0, 0, 1) 72%,
+		rgba(0, 0, 0, 1) 100%
+	);
+	mask-image: linear-gradient(
+		180deg,
+		rgba(0, 0, 0, var(--night-opacity)) 0%,
+		rgba(0, 0, 0, var(--night-opacity)) 42%,
+		rgba(0, 0, 0, 0.35) 56%,
+		rgba(0, 0, 0, 1) 72%,
+		rgba(0, 0, 0, 1) 100%
+	);
+}
+
+.star-dot {
+	position: absolute;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+	animation: twinkleStar 3.4s ease-in-out infinite alternate;
+}
+
+.star-dot.is-bright {
+	background: #fff8dc;
+	box-shadow:
+		0 0 10px rgba(255, 248, 210, 0.95),
+		0 0 20px rgba(165, 215, 255, 0.55);
+}
+
+.universe-nebula-glow {
+	position: absolute;
+	inset: 42% 0 0 0;
+	pointer-events: none;
+	background:
+		radial-gradient(ellipse 65% 40% at 20% 48%, rgba(105, 197, 235, 0.16), transparent 72%),
+		radial-gradient(ellipse 55% 42% at 80% 68%, rgba(165, 210, 255, 0.14), transparent 74%),
+		radial-gradient(ellipse 70% 35% at 50% 90%, rgba(110, 165, 235, 0.12), transparent 76%);
+	z-index: 1;
 }
 
 /* Primeira Tela: Céu Exato como Estava */
@@ -402,25 +454,25 @@ body {
 	background: #2b333c;
 }
 
-/* Chamada sutil de scroll na base da primeira tela */
-.hero-scroll-cue {
+/* Único título PROJETOS na base da primeira tela, mesmo estilo do nome */
+.hero-projects-anchor {
 	position: absolute;
-	bottom: 7.5vh;
+	bottom: 5vh;
 	left: 50%;
 	transform: translateX(-50%);
 	z-index: 15;
 	display: inline-flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 0.28rem;
+	gap: 0.35rem;
 	text-decoration: none;
-	font-family: var(--font-cloud), "Zen Maru Gothic", sans-serif;
-	font-size: 0.85rem;
-	font-weight: 900;
-	letter-spacing: 0.26em;
-	color: rgba(255, 255, 255, 0.94);
-	text-shadow: 0 2px 10px rgba(8, 35, 62, 0.45);
-	animation: cueBounce 2.4s ease-in-out infinite;
+	color: var(--cloud-pure);
+	animation: cueBounce 2.6s ease-in-out infinite;
+}
+
+.hero-projects-title {
+	font-size: clamp(1.85rem, 3.2vw, 2.8rem);
+	letter-spacing: 0.14em;
 }
 
 @keyframes cueBounce {
@@ -593,264 +645,205 @@ body {
 }
 
 /* ==========================================================================
-   4. UNIVERSO & PROJETOS FLUTUANTES ESTILO STUDIO GHIBLI (Laputa / Céu)
+   4. PROJETOS FLUTUANTES NO UNIVERSO (Celestial Glass Studio Ghibli)
    ========================================================================== */
 .universe-projects-section {
 	position: relative;
 	width: 100%;
-	min-height: 100vh;
-	padding: 6rem 5vw 7rem;
+	min-height: 92vh;
+	padding: 5rem 5vw 7.5rem;
 	display: flex;
-	flex-direction: column;
 	align-items: center;
 	justify-content: center;
 	z-index: 10;
-	/* Campo estelar sutil fixo no fundo do universo */
-	background-image:
-		radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.85), transparent),
-		radial-gradient(2px 2px at 28% 42%, rgba(255, 255, 255, 0.7), transparent),
-		radial-gradient(1.5px 1.5px at 44% 22%, rgba(255, 240, 195, 0.8), transparent),
-		radial-gradient(2px 2px at 66% 35%, rgba(255, 255, 255, 0.85), transparent),
-		radial-gradient(1.5px 1.5px at 82% 16%, rgba(205, 236, 251, 0.9), transparent),
-		radial-gradient(2px 2px at 91% 58%, rgba(255, 255, 255, 0.75), transparent),
-		radial-gradient(1.5px 1.5px at 18% 76%, rgba(255, 255, 255, 0.8), transparent),
-		radial-gradient(2px 2px at 54% 82%, rgba(255, 244, 214, 0.75), transparent),
-		radial-gradient(1.5px 1.5px at 76% 88%, rgba(255, 255, 255, 0.85), transparent);
 }
 
-.universe-nebula-glow {
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	background:
-		radial-gradient(ellipse 65% 42% at 22% 45%, rgba(105, 197, 235, 0.16), transparent 70%),
-		radial-gradient(ellipse 55% 45% at 78% 62%, rgba(182, 224, 254, 0.14), transparent 72%);
-	z-index: 0;
-}
-
-.projects-heading-wrap {
-	position: relative;
-	z-index: 2;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	margin-bottom: 3.5rem;
-}
-
-.projects-cloud-title {
-	font-size: clamp(2.4rem, 4.6vw, 4.1rem);
-	text-align: center;
-}
-
-.projects-scroll-line {
-	margin-top: 1rem;
-	width: 72px;
-	height: 4px;
-	border-radius: 999px;
-	background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
-}
-
-/* Grid de Ilhas Flutuantes (3 colunas no Desktop, 1 abaixo do outro no Celular) */
 .floating-islands-grid {
 	position: relative;
 	z-index: 2;
 	width: 100%;
-	max-width: 1120px;
+	max-width: 1140px;
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: 2.2rem;
-	align-items: stretch;
+	align-items: start;
 }
 
-.ghibli-floating-island {
+.ghibli-celestial-card {
 	position: relative;
-	background: transparent;
-	border: none;
-	padding: 0;
+	background: linear-gradient(
+		160deg,
+		rgba(255, 255, 255, 0.16) 0%,
+		rgba(18, 42, 78, 0.52) 48%,
+		rgba(8, 18, 40, 0.72) 100%
+	);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	border-radius: 26px;
+	padding: 1.15rem;
 	cursor: pointer;
 	text-align: left;
 	display: flex;
 	flex-direction: column;
-	transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+	gap: 1rem;
+	box-shadow:
+		0 24px 55px rgba(3, 8, 22, 0.55),
+		inset 0 1px 0 rgba(255, 255, 255, 0.28);
+	transition:
+		transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 0.35s ease,
+		box-shadow 0.35s ease;
 }
 
-.island-float-1 {
-	animation: floatIsland 5.6s ease-in-out infinite alternate;
+.float-stagger-1 {
+	margin-top: 1.8rem;
+	animation: floatCelestial 6s ease-in-out infinite alternate;
 }
 
-.island-float-2 {
-	animation: floatIsland 6.4s ease-in-out infinite alternate-reverse;
+.float-stagger-2 {
+	margin-top: 0;
+	animation: floatCelestial 6.8s ease-in-out infinite alternate-reverse;
 }
 
-.island-float-3 {
-	animation: floatIsland 5.9s ease-in-out infinite alternate;
+.float-stagger-3 {
+	margin-top: 2.4rem;
+	animation: floatCelestial 6.3s ease-in-out infinite alternate;
 	animation-delay: -2s;
 }
 
-@keyframes floatIsland {
+@keyframes floatCelestial {
 	0% {
 		transform: translateY(0px);
 	}
 	100% {
-		transform: translateY(-11px);
+		transform: translateY(-10px);
 	}
 }
 
-.ghibli-floating-island:hover,
-.ghibli-floating-island.is-active {
+.ghibli-celestial-card:hover,
+.ghibli-celestial-card.is-active {
 	animation-play-state: paused;
-	transform: translateY(-14px) scale(1.03);
+	transform: translateY(-12px) scale(1.02);
+	border-color: rgba(242, 205, 92, 0.75);
+	box-shadow:
+		0 30px 65px rgba(3, 8, 22, 0.7),
+		0 0 32px rgba(135, 213, 245, 0.22),
+		inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-/* Nuvem luminosa flutuando embaixo de cada card de projeto */
-.island-cloud-base {
-	position: absolute;
-	left: 10%;
-	right: 10%;
-	bottom: -14px;
-	height: 26px;
-	border-radius: 999px;
-	background: radial-gradient(ellipse, rgba(205, 236, 251, 0.55) 0%, transparent 72%);
-	filter: blur(6px);
-	z-index: 0;
-	transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.ghibli-floating-island:hover .island-cloud-base {
-	opacity: 0.95;
-	transform: scaleX(1.08);
-}
-
-.island-card-inner {
+.celestial-card-media {
 	position: relative;
-	z-index: 2;
-	width: 100%;
-	height: 100%;
-	background: rgba(255, 255, 255, 0.94);
-	backdrop-filter: blur(10px);
-	border: 2.5px solid var(--train-ink);
-	border-radius: 28px;
-	padding: 1.35rem 1.4rem 1.45rem;
-	display: flex;
-	flex-direction: column;
-	gap: 0.85rem;
-	box-shadow:
-		0 7px 0 var(--cloud-shade),
-		0 11px 0 var(--train-ink),
-		0 22px 42px rgba(5, 14, 34, 0.45);
-	transition: box-shadow 0.3s ease, background 0.3s ease;
-}
-
-.ghibli-floating-island:hover .island-card-inner,
-.ghibli-floating-island.is-active .island-card-inner {
-	background: #ffffff;
-	box-shadow:
-		0 7px 0 var(--train-yellow),
-		0 11px 0 var(--train-ink),
-		0 28px 52px rgba(5, 14, 34, 0.6);
-}
-
-.island-top-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.5rem;
-}
-
-.island-badge {
-	background: #e1f5fe;
-	color: #166996;
-	border: 1.5px solid #81d4fa;
-	padding: 0.22rem 0.68rem;
-	border-radius: 999px;
-	font-size: 0.65rem;
-	font-weight: 800;
-	letter-spacing: 0.08em;
-}
-
-.island-open-hint {
-	font-family: var(--font-cloud), "Zen Maru Gothic", sans-serif;
-	font-size: 0.72rem;
-	font-weight: 800;
-	color: #258dc1;
-}
-
-.island-preview-frame {
 	width: 100%;
 	aspect-ratio: 16 / 10;
-	border-radius: 16px;
+	border-radius: 18px;
 	overflow: hidden;
-	border: 2px solid var(--train-ink);
-	background: #0f1922;
+	background: #0a1528;
+	border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.island-preview-frame img {
+.celestial-card-media img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 	display: block;
-	transition: transform 0.45s ease;
+	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ghibli-floating-island:hover .island-preview-frame img {
-	transform: scale(1.05);
+.ghibli-celestial-card:hover .celestial-card-media img {
+	transform: scale(1.06);
 }
 
-.island-preview-frame.is-dark-contain {
-	background: radial-gradient(circle, #2a6f97, #112a38);
-	padding: 8px;
+.celestial-media-sheen {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, transparent 50%, rgba(5, 12, 28, 0.55) 100%);
+	pointer-events: none;
 }
 
-.island-preview-frame.is-dark-contain img {
+.celestial-card-media.is-dark-contain {
+	background: radial-gradient(circle, #2a6f97 0%, #0d2233 100%);
+	padding: 10px;
+}
+
+.celestial-card-media.is-dark-contain img {
 	object-fit: contain;
 }
 
-.island-preview-frame.is-avatar {
-	width: 126px;
-	height: 126px;
+.celestial-card-media.is-avatar {
+	width: 132px;
+	height: 132px;
 	aspect-ratio: 1 / 1;
 	border-radius: 50%;
-	margin: 0.4rem auto;
-	background: #e1f5fe;
-	border-width: 2.5px;
+	margin: 1rem auto 0.4rem;
+	border: 2px solid rgba(255, 255, 255, 0.55);
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
-.island-preview-frame.is-avatar img {
+.celestial-card-media.is-avatar img {
 	object-fit: cover;
 	object-position: top center;
 }
 
-.island-title {
-	font-family: var(--font-cloud), "Zen Maru Gothic", sans-serif;
-	font-size: 1.15rem;
-	font-weight: 900;
-	color: var(--train-ink);
-	line-height: 1.2;
-}
-
-.island-desc {
-	font-size: 0.82rem;
-	line-height: 1.5;
-	color: #364e5e;
-	font-weight: 500;
-	flex: 1;
-}
-
-.island-tags {
+.celestial-card-body {
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0.35rem;
-	padding-top: 0.2rem;
+	flex-direction: column;
+	gap: 0.55rem;
+	padding: 0 0.25rem 0.25rem;
 }
 
-.island-tags span {
-	background: #f0f9ff;
-	border: 1.2px solid #bae6fd;
-	color: #0369a1;
-	font-size: 0.66rem;
+.celestial-card-meta {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.celestial-numeral {
+	font-family: var(--font-ghibli-serif), Georgia, serif;
+	font-style: italic;
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--train-yellow);
+}
+
+.celestial-category {
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: rgba(205, 236, 251, 0.85);
+}
+
+.celestial-card-title {
+	font-family: var(--font-cloud), "Zen Maru Gothic", sans-serif;
+	font-size: 1.2rem;
+	font-weight: 900;
+	color: #ffffff;
+	line-height: 1.22;
+}
+
+.celestial-card-desc {
+	font-size: 0.84rem;
+	line-height: 1.55;
+	color: rgba(228, 240, 255, 0.82);
+	font-weight: 400;
+}
+
+.celestial-card-cta {
+	margin-top: 0.45rem;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-family: var(--font-cloud), "Zen Maru Gothic", sans-serif;
+	font-size: 0.78rem;
 	font-weight: 800;
-	padding: 0.16rem 0.52rem;
-	border-radius: 999px;
+	color: var(--train-yellow);
+	letter-spacing: 0.04em;
+	transition: gap 0.25s ease;
+}
+
+.ghibli-celestial-card:hover .celestial-card-cta {
+	gap: 0.75rem;
 }
 
 /* ==========================================================================
@@ -1111,7 +1104,13 @@ body {
 	.floating-islands-grid {
 		grid-template-columns: 1fr;
 		max-width: 460px;
-		gap: 2.2rem;
+		gap: 2rem;
+	}
+
+	.float-stagger-1,
+	.float-stagger-2,
+	.float-stagger-3 {
+		margin-top: 0;
 	}
 }
 
@@ -1194,16 +1193,16 @@ body {
 		width: 38vw;
 	}
 
+	.hero-projects-anchor {
+		bottom: 4.5vh;
+	}
+
+	.hero-projects-title {
+		font-size: clamp(1.55rem, 6.8vw, 2.1rem);
+	}
+
 	.universe-projects-section {
-		padding: 4.5rem 6vw 5.5rem;
-	}
-
-	.projects-heading-wrap {
-		margin-bottom: 2.5rem;
-	}
-
-	.projects-cloud-title {
-		font-size: clamp(2rem, 8vw, 2.6rem);
+		padding: 3.5rem 6vw 5.5rem;
 	}
 
 	.ghibli-cloud-overlay {
