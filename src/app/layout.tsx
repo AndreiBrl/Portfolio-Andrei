@@ -23,7 +23,7 @@ const zenMaruGothic = Zen_Maru_Gothic({
 });
 
 export const viewport: Viewport = {
-	themeColor: "#55595c",
+	themeColor: "#071021",
 	viewportFit: "cover",
 };
 
