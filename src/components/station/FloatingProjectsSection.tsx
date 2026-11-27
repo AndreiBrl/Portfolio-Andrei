@@ -7,7 +7,7 @@ interface FloatingProjectsSectionProps {
 
 interface FloatingCardMeta {
 	id: ProjectId;
-	numeral: string;
+	roman: string;
 	category: string;
 	previewSrc: string;
 	previewAlt: string;
@@ -18,14 +18,14 @@ interface FloatingCardMeta {
 const FLOATING_CARDS: FloatingCardMeta[] = [
 	{
 		id: "cesama",
-		numeral: "01",
+		roman: "I",
 		category: "Sistema Web • Python & Django",
 		previewSrc: "/img/ete_cesama.png",
 		previewAlt: "Sistema Cesama",
 	},
 	{
 		id: "tribos",
-		numeral: "02",
+		roman: "II",
 		category: "Ficção Científica • Next.js & GSAP",
 		previewSrc: "/img/gorila3.png",
 		previewAlt: "Tribos Ancestrais",
@@ -33,7 +33,7 @@ const FLOATING_CARDS: FloatingCardMeta[] = [
 	},
 	{
 		id: "sobre",
-		numeral: "03",
+		roman: "III",
 		category: "Sobre o Autor • Full-Stack",
 		previewSrc: "/img/perfil.png",
 		previewAlt: "Andrei Barbuto",
@@ -48,7 +48,7 @@ export function FloatingProjectsSection({
 	return (
 		<section className="universe-projects-section" id="projetos" aria-label="Projetos">
 			<div className="floating-islands-grid">
-				{FLOATING_CARDS.map((card, index) => {
+				{FLOATING_CARDS.map((card) => {
 					const data = PROJECTS_CONTENT[card.id];
 					const isActive = activeProjectId === card.id;
 
@@ -56,32 +56,36 @@ export function FloatingProjectsSection({
 						<button
 							key={card.id}
 							type="button"
-							className={`ghibli-celestial-card float-stagger-${index + 1}${isActive ? " is-active" : ""}`}
+							className={`ghibli-arch-card${isActive ? " is-active" : ""}`}
 							onClick={(e) => onOpenProject(card.id, e.currentTarget)}
 							aria-label={`Abrir ${data.title}`}
 						>
-							<div
-								className={`celestial-card-media${card.isAvatar ? " is-avatar" : ""}${
-									card.isDarkContain ? " is-dark-contain" : ""
-								}`}
-							>
-								<img src={card.previewSrc} alt={card.previewAlt} />
-								<div className="celestial-media-sheen" aria-hidden="true" />
-							</div>
-
-							<div className="celestial-card-body">
-								<div className="celestial-card-meta">
-									<span className="celestial-numeral">{card.numeral}</span>
-									<span className="celestial-category">{card.category}</span>
+							<div className="arch-card-inner-frame">
+								{/* Arco Superior Estilo Janela de Observatório / Museu Ghibli */}
+								<div
+									className={`arch-card-window${card.isAvatar ? " is-avatar" : ""}${
+										card.isDarkContain ? " is-dark-contain" : ""
+									}`}
+								>
+									<img src={card.previewSrc} alt={card.previewAlt} />
 								</div>
 
-								<h3 className="celestial-card-title">{data.title}</h3>
-								<p className="celestial-card-desc">{data.description}</p>
+								{/* Ornamento Divisório Dourado */}
+								<div className="arch-ornament-divider" aria-hidden="true">
+									<span className="arch-line" />
+									<span className="arch-roman">{card.roman}</span>
+									<span className="arch-line" />
+								</div>
 
-								<span className="celestial-card-cta">
-									<span>Explorar projeto</span>
-									<span aria-hidden="true">→</span>
-								</span>
+								<div className="arch-card-body">
+									<span className="arch-card-category">{card.category}</span>
+									<h3 className="arch-card-title">{data.title}</h3>
+									<p className="arch-card-desc">{data.description}</p>
+								</div>
+
+								<div className="arch-card-footer">
+									<span className="arch-card-cta">Explorar obra →</span>
+								</div>
 							</div>
 						</button>
 					);

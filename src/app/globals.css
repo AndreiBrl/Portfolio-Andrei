@@ -454,25 +454,23 @@ body {
 	background: #2b333c;
 }
 
-/* Único título PROJETOS na base da primeira tela, mesmo estilo do nome */
+/* Único título PROJETOS na base da primeira tela, mesmo estilo do nome, maior e estático */
 .hero-projects-anchor {
 	position: absolute;
-	bottom: 5vh;
+	bottom: 4.5vh;
 	left: 50%;
 	transform: translateX(-50%);
 	z-index: 15;
 	display: inline-flex;
-	flex-direction: column;
 	align-items: center;
-	gap: 0.35rem;
+	justify-content: center;
 	text-decoration: none;
 	color: var(--cloud-pure);
-	animation: cueBounce 2.6s ease-in-out infinite;
 }
 
 .hero-projects-title {
-	font-size: clamp(1.85rem, 3.2vw, 2.8rem);
-	letter-spacing: 0.14em;
+	font-size: clamp(2.4rem, 4.4vw, 3.9rem);
+	letter-spacing: 0.12em;
 }
 
 @keyframes cueBounce {
@@ -645,13 +643,13 @@ body {
 }
 
 /* ==========================================================================
-   4. PROJETOS FLUTUANTES NO UNIVERSO (Celestial Glass Studio Ghibli)
+   4. PROJETOS EM ARCOS DE OBSERVATÓRIO GHIBLI (Sem balanço, formato editorial sério)
    ========================================================================== */
 .universe-projects-section {
 	position: relative;
 	width: 100%;
 	min-height: 92vh;
-	padding: 5rem 5vw 7.5rem;
+	padding: 5.5rem 5vw 7.5rem;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -662,87 +660,63 @@ body {
 	position: relative;
 	z-index: 2;
 	width: 100%;
-	max-width: 1140px;
+	max-width: 1120px;
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	gap: 2.2rem;
-	align-items: start;
+	align-items: stretch;
 }
 
-.ghibli-celestial-card {
+/* Formato de Arco Arquitetônico Ghibli (Observatório / Laputa / Papel Pergaminho Quente) */
+.ghibli-arch-card {
 	position: relative;
-	background: linear-gradient(
-		160deg,
-		rgba(255, 255, 255, 0.16) 0%,
-		rgba(18, 42, 78, 0.52) 48%,
-		rgba(8, 18, 40, 0.72) 100%
-	);
-	backdrop-filter: blur(16px);
-	-webkit-backdrop-filter: blur(16px);
-	border: 1px solid rgba(255, 255, 255, 0.24);
-	border-radius: 26px;
-	padding: 1.15rem;
+	background: linear-gradient(180deg, #fcf8ee 0%, #f4ecda 100%);
+	border: 1px solid rgba(188, 152, 88, 0.65);
+	border-radius: 190px 190px 18px 18px;
+	padding: 12px;
 	cursor: pointer;
-	text-align: left;
+	text-align: center;
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
 	box-shadow:
 		0 24px 55px rgba(3, 8, 22, 0.55),
-		inset 0 1px 0 rgba(255, 255, 255, 0.28);
+		0 0 0 1px rgba(255, 255, 255, 0.35) inset;
 	transition:
-		transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-		border-color 0.35s ease,
-		box-shadow 0.35s ease;
+		transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+		box-shadow 0.35s ease,
+		border-color 0.35s ease;
 }
 
-.float-stagger-1 {
-	margin-top: 1.8rem;
-	animation: floatCelestial 6s ease-in-out infinite alternate;
-}
-
-.float-stagger-2 {
-	margin-top: 0;
-	animation: floatCelestial 6.8s ease-in-out infinite alternate-reverse;
-}
-
-.float-stagger-3 {
-	margin-top: 2.4rem;
-	animation: floatCelestial 6.3s ease-in-out infinite alternate;
-	animation-delay: -2s;
-}
-
-@keyframes floatCelestial {
-	0% {
-		transform: translateY(0px);
-	}
-	100% {
-		transform: translateY(-10px);
-	}
-}
-
-.ghibli-celestial-card:hover,
-.ghibli-celestial-card.is-active {
-	animation-play-state: paused;
-	transform: translateY(-12px) scale(1.02);
-	border-color: rgba(242, 205, 92, 0.75);
+.ghibli-arch-card:hover,
+.ghibli-arch-card.is-active {
+	transform: translateY(-6px);
+	border-color: #d9b05b;
 	box-shadow:
-		0 30px 65px rgba(3, 8, 22, 0.7),
-		0 0 32px rgba(135, 213, 245, 0.22),
-		inset 0 1px 0 rgba(255, 255, 255, 0.45);
+		0 30px 65px rgba(3, 8, 22, 0.68),
+		0 0 32px rgba(242, 205, 92, 0.25);
 }
 
-.celestial-card-media {
-	position: relative;
+.arch-card-inner-frame {
+	border: 1px solid rgba(176, 138, 74, 0.38);
+	border-radius: 178px 178px 12px 12px;
+	padding: 12px 18px 22px;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.arch-card-window {
 	width: 100%;
-	aspect-ratio: 16 / 10;
-	border-radius: 18px;
+	aspect-ratio: 4 / 3.1;
+	border-radius: 165px 165px 10px 10px;
 	overflow: hidden;
-	background: #0a1528;
-	border: 1px solid rgba(255, 255, 255, 0.16);
+	border: 1.5px solid rgba(154, 118, 58, 0.55);
+	background: #0d1829;
+	box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.28);
 }
 
-.celestial-card-media img {
+.arch-card-window img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
@@ -750,100 +724,107 @@ body {
 	transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ghibli-celestial-card:hover .celestial-card-media img {
-	transform: scale(1.06);
+.ghibli-arch-card:hover .arch-card-window img {
+	transform: scale(1.04);
 }
 
-.celestial-media-sheen {
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(180deg, transparent 50%, rgba(5, 12, 28, 0.55) 100%);
-	pointer-events: none;
+.arch-card-window.is-dark-contain {
+	background: radial-gradient(circle at 50% 45%, #2a6f97 0%, #0d2233 100%);
+	padding: 14px;
 }
 
-.celestial-card-media.is-dark-contain {
-	background: radial-gradient(circle, #2a6f97 0%, #0d2233 100%);
-	padding: 10px;
-}
-
-.celestial-card-media.is-dark-contain img {
+.arch-card-window.is-dark-contain img {
 	object-fit: contain;
 }
 
-.celestial-card-media.is-avatar {
-	width: 132px;
-	height: 132px;
-	aspect-ratio: 1 / 1;
-	border-radius: 50%;
-	margin: 1rem auto 0.4rem;
-	border: 2px solid rgba(255, 255, 255, 0.55);
-	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+.arch-card-window.is-avatar {
+	background: radial-gradient(circle at 50% 35%, #d6eef9 0%, #99cde6 100%);
 }
 
-.celestial-card-media.is-avatar img {
+.arch-card-window.is-avatar img {
 	object-fit: cover;
 	object-position: top center;
 }
 
-.celestial-card-body {
-	display: flex;
-	flex-direction: column;
-	gap: 0.55rem;
-	padding: 0 0.25rem 0.25rem;
-}
-
-.celestial-card-meta {
+.arch-ornament-divider {
 	display: flex;
 	align-items: center;
-	gap: 0.65rem;
+	justify-content: center;
+	gap: 0.75rem;
+	width: 78%;
+	margin: 1.15rem 0 0.85rem;
 }
 
-.celestial-numeral {
+.arch-line {
+	flex: 1;
+	height: 1px;
+	background: linear-gradient(90deg, transparent, rgba(164, 126, 62, 0.6), transparent);
+}
+
+.arch-roman {
 	font-family: var(--font-ghibli-serif), Georgia, serif;
 	font-style: italic;
-	font-size: 1.05rem;
+	font-size: 1.1rem;
 	font-weight: 700;
-	color: var(--train-yellow);
+	color: #8c6427;
+	line-height: 1;
 }
 
-.celestial-category {
-	font-size: 0.7rem;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: rgba(205, 236, 251, 0.85);
-}
-
-.celestial-card-title {
-	font-family: var(--font-cloud), "Zen Maru Gothic", sans-serif;
-	font-size: 1.2rem;
-	font-weight: 900;
-	color: #ffffff;
-	line-height: 1.22;
-}
-
-.celestial-card-desc {
-	font-size: 0.84rem;
-	line-height: 1.55;
-	color: rgba(228, 240, 255, 0.82);
-	font-weight: 400;
-}
-
-.celestial-card-cta {
-	margin-top: 0.45rem;
-	display: inline-flex;
+.arch-card-body {
+	display: flex;
+	flex-direction: column;
 	align-items: center;
-	gap: 0.45rem;
-	font-family: var(--font-cloud), "Zen Maru Gothic", sans-serif;
-	font-size: 0.78rem;
-	font-weight: 800;
-	color: var(--train-yellow);
-	letter-spacing: 0.04em;
-	transition: gap 0.25s ease;
+	gap: 0.5rem;
+	flex: 1;
 }
 
-.ghibli-celestial-card:hover .celestial-card-cta {
-	gap: 0.75rem;
+.arch-card-category {
+	font-family: var(--font-body), sans-serif;
+	font-size: 0.68rem;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #7c623a;
+}
+
+.arch-card-title {
+	font-family: var(--font-ghibli-serif), Georgia, serif;
+	font-size: 1.48rem;
+	font-weight: 700;
+	color: #1c2836;
+	line-height: 1.18;
+}
+
+.arch-card-desc {
+	font-size: 0.84rem;
+	line-height: 1.52;
+	color: #42505e;
+	font-weight: 500;
+	max-width: 30ch;
+}
+
+.arch-card-footer {
+	margin-top: 1.25rem;
+	padding-top: 0.85rem;
+	width: 100%;
+	border-top: 1px solid rgba(176, 138, 74, 0.25);
+	display: flex;
+	justify-content: center;
+}
+
+.arch-card-cta {
+	font-family: var(--font-ghibli-serif), Georgia, serif;
+	font-style: italic;
+	font-size: 1rem;
+	font-weight: 700;
+	color: #1f4b70;
+	letter-spacing: 0.04em;
+	transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.ghibli-arch-card:hover .arch-card-cta {
+	color: #8c5a18;
+	transform: translateX(3px);
 }
 
 /* ==========================================================================
@@ -1198,7 +1179,7 @@ body {
 	}
 
 	.hero-projects-title {
-		font-size: clamp(1.55rem, 6.8vw, 2.1rem);
+		font-size: clamp(2rem, 8.2vw, 2.7rem);
 	}
 
 	.universe-projects-section {
