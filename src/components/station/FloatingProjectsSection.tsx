@@ -11,8 +11,6 @@ interface FloatingCardMeta {
 	previewAlt: string;
 	isAvatar?: boolean;
 	isDarkContain?: boolean;
-	moreHref: string;
-	moreLabel: string;
 }
 
 const FLOATING_CARDS: FloatingCardMeta[] = [
@@ -22,8 +20,6 @@ const FLOATING_CARDS: FloatingCardMeta[] = [
 		category: "Sistema Web",
 		previewSrc: "/img/ete_cesama.png",
 		previewAlt: "Sistema Cesama",
-		moreHref: "https://github.com/AndreiBrl",
-		moreLabel: "Ver mais no GitHub →",
 	},
 	{
 		id: "tribos",
@@ -32,8 +28,6 @@ const FLOATING_CARDS: FloatingCardMeta[] = [
 		previewSrc: "/img/gorila3.png",
 		previewAlt: "Tribos Ancestrais",
 		isDarkContain: true,
-		moreHref: "https://www.tribosancestrais.com.br",
-		moreLabel: "Ver mais →",
 	},
 	{
 		id: "sobre",
@@ -42,8 +36,6 @@ const FLOATING_CARDS: FloatingCardMeta[] = [
 		previewSrc: "/img/perfil.png",
 		previewAlt: "Andrei Barbuto",
 		isAvatar: true,
-		moreHref: "https://github.com/AndreiBrl",
-		moreLabel: "Ver mais no GitHub →",
 	},
 ];
 
@@ -69,27 +61,12 @@ export function FloatingProjectsSection() {
 					const isFlipped = flippedMap[card.id];
 
 					return (
-						<div
+						<article
 							key={card.id}
 							className={`ghibli-arch-flip-scene${isFlipped ? " is-flipped" : ""}`}
-							onClick={() => toggleCard(card.id)}
-							onKeyDown={(e) => {
-								if (e.key === "Enter" || e.key === " ") {
-									e.preventDefault();
-									toggleCard(card.id);
-								}
-							}}
-							role="button"
-							tabIndex={0}
-							aria-pressed={isFlipped}
-							aria-label={
-								isFlipped
-									? `${data.title} — clique para voltar`
-									: `${data.title} — clique para girar e ver detalhes`
-							}
 						>
 							<div className="ghibli-arch-flipper">
-								{/* FRENTE DA CARTA (Arco de Observatório no Design do Projeto) */}
+								{/* FRENTE DA CARTA */}
 								<div className="arch-face arch-face-front">
 									<div className="arch-inner-border">
 										<div
@@ -113,24 +90,22 @@ export function FloatingProjectsSection() {
 										</div>
 
 										<div className="arch-front-footer">
-											<span className="arch-flip-hint">↻ Clique para girar</span>
+											<button
+												type="button"
+												className="arch-btn-more"
+												onClick={() => toggleCard(card.id)}
+											>
+												Ver mais →
+											</button>
 										</div>
 									</div>
 								</div>
 
-								{/* VERSO DA CARTA (Sem repetir imagem/título/descrição da frente) */}
+								{/* VERSO DA CARTA (Conteúdo curvado no topo do arco, sem repetir frente) */}
 								<div className="arch-face arch-face-back">
 									<div className="arch-inner-border arch-back-border">
-										<div className="arch-back-header">
-											<span className="arch-back-pill">{card.numeral} // DETALHES</span>
-										</div>
-
-										{data.mediaType === "youtube" && (
-											<div
-												className="arch-back-video"
-												onClick={(e) => e.stopPropagation()}
-												onKeyDown={(e) => e.stopPropagation()}
-											>
+										{data.mediaType === "youtube" ? (
+											<div className="arch-back-video">
 												<iframe
 													src={data.mediaSrc}
 													title={data.mediaAlt}
@@ -138,10 +113,16 @@ export function FloatingProjectsSection() {
 													allowFullScreen
 												/>
 											</div>
+										) : (
+											<div className="arch-back-top-crest">
+												<span className="arch-back-crest-title">✦ {data.featuresTitle}</span>
+											</div>
 										)}
 
 										<div className="arch-back-features">
-											<span className="arch-back-section-title">✦ {data.featuresTitle}</span>
+											{data.mediaType === "youtube" && (
+												<span className="arch-back-section-title">✦ {data.featuresTitle}</span>
+											)}
 											<ul className="arch-back-list">
 												{data.features.map((f) => (
 													<li key={f.label}>
@@ -158,23 +139,35 @@ export function FloatingProjectsSection() {
 										</div>
 
 										<div className="arch-back-actions">
-											<a
-												href={card.moreHref}
-												target="_blank"
-												rel="noreferrer"
-												className="arch-btn-more"
-												onClick={(e) => e.stopPropagation()}
-											>
-												{card.moreLabel}
-											</a>
+											<div className="arch-back-links">
+												{data.siteHref && (
+													<a
+														href={data.siteHref}
+														target="_blank"
+														rel="noreferrer"
+														className="arch-btn-more"
+													>
+														{data.siteLabel}
+													</a>
+												)}
+												{data.showGithub && (
+													<a
+														href="https://github.com/AndreiBrl"
+														target="_blank"
+														rel="noreferrer"
+														className="btn-icon-git"
+														title="GitHub"
+														aria-label="GitHub"
+													>
+														<img src="/img/github.png" alt="GitHub" />
+													</a>
+												)}
+											</div>
 
 											<button
 												type="button"
 												className="arch-btn-back"
-												onClick={(e) => {
-													e.stopPropagation();
-													toggleCard(card.id);
-												}}
+												onClick={() => toggleCard(card.id)}
 											>
 												↺ Voltar
 											</button>
@@ -182,7 +175,7 @@ export function FloatingProjectsSection() {
 									</div>
 								</div>
 							</div>
-						</div>
+						</article>
 					);
 				})}
 			</div>

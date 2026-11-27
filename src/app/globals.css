@@ -667,19 +667,15 @@ body {
 	align-items: stretch;
 }
 
-/* Cena 3D da Carta em Arco */
+/* Cena 3D da Carta em Arco (auto-dimensionada por CSS Grid para nada vazar) */
 .ghibli-arch-flip-scene {
 	perspective: 1400px;
-	cursor: pointer;
-	min-height: 500px;
-	outline: none;
 }
 
 .ghibli-arch-flipper {
-	position: relative;
+	display: grid;
 	width: 100%;
 	height: 100%;
-	min-height: 500px;
 	transform-style: preserve-3d;
 	transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -696,10 +692,10 @@ body {
 	transform: rotateY(180deg) translateY(-6px);
 }
 
-/* Faces Frente & Verso no design exato do projeto (#fff, #cdecfb, #258dc1, #1c262e, #f2cd5c) */
+/* Faces Frente & Verso no design exato do projeto */
 .arch-face {
-	position: absolute;
-	inset: 0;
+	grid-area: 1 / 1;
+	position: relative;
 	backface-visibility: hidden;
 	-webkit-backface-visibility: hidden;
 	background: linear-gradient(180deg, #ffffff 0%, #f3faff 100%);
@@ -712,6 +708,7 @@ body {
 		0 24px 50px rgba(3, 8, 22, 0.52);
 	display: flex;
 	flex-direction: column;
+	overflow: hidden;
 }
 
 .arch-face-back {
@@ -728,6 +725,7 @@ body {
 	flex-direction: column;
 	align-items: center;
 	text-align: center;
+	overflow: hidden;
 }
 
 /* Janela de Mídia em Arco na Frente */
@@ -848,39 +846,25 @@ body {
 }
 
 /* ==========================================================================
-   VERSO DA CARTA (Detalhes inéditos sem repetir frente + Ver mais / Voltar)
+   VERSO DA CARTA (Topo curvado acompanhando o arco + sem vazar conteúdo)
    ========================================================================== */
 .arch-back-border {
-	padding: 28px 18px 18px;
+	padding: 12px 16px 18px;
 	justify-content: space-between;
 	gap: 0.75rem;
 	text-align: left;
 	align-items: stretch;
 }
 
-.arch-back-header {
-	display: flex;
-	justify-content: center;
-}
-
-.arch-back-pill {
-	background: #e1f5fe;
-	color: #166996;
-	border: 1.5px solid #81d4fa;
-	padding: 0.22rem 0.8rem;
-	border-radius: 999px;
-	font-size: 0.66rem;
-	font-weight: 800;
-	letter-spacing: 0.1em;
-}
-
+/* Vídeo no verso com topo curvado acompanhando perfeitamente o arco interno */
 .arch-back-video {
 	width: 100%;
-	aspect-ratio: 16 / 9;
-	border-radius: 12px;
+	aspect-ratio: 16 / 10;
+	border-radius: 165px 165px 12px 12px;
 	overflow: hidden;
 	border: 2px solid var(--train-ink);
 	background: #0f1922;
+	box-shadow: 0 4px 0 var(--cloud-shade);
 	flex-shrink: 0;
 }
 
@@ -889,6 +873,29 @@ body {
 	height: 100%;
 	border: 0;
 	display: block;
+}
+
+/* Topo curvado quando não há vídeo (Tribos e Sobre), acompanhando a curva do arco */
+.arch-back-top-crest {
+	width: 100%;
+	padding: 2.3rem 1rem 0.9rem;
+	border-radius: 165px 165px 12px 12px;
+	background: linear-gradient(180deg, #e1f5fe 0%, #f0f9ff 100%);
+	border: 1.5px solid #81d4fa;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	flex-shrink: 0;
+}
+
+.arch-back-crest-title {
+	font-family: var(--font-cloud), "Zen Maru Gothic", sans-serif;
+	font-size: 0.82rem;
+	font-weight: 900;
+	color: #0369a1;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
 }
 
 .arch-back-features {
@@ -954,20 +961,26 @@ body {
 	padding-top: 0.2rem;
 }
 
+.arch-back-links {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
 .arch-btn-more {
-	flex: 1;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	background: #258dc1;
 	color: #ffffff;
 	text-decoration: none;
-	padding: 0.5rem 0.9rem;
+	padding: 0.48rem 1.15rem;
 	border-radius: 999px;
 	border: 1.8px solid var(--train-ink);
 	font-family: var(--font-cloud), "Zen Maru Gothic", sans-serif;
 	font-weight: 800;
 	font-size: 0.76rem;
+	cursor: pointer;
 	box-shadow: 0 3px 0 var(--train-ink);
 	transition: transform 0.2s ease, background 0.2s ease;
 }
@@ -1255,11 +1268,6 @@ body {
 		grid-template-columns: 1fr;
 		max-width: 440px;
 		gap: 2.2rem;
-	}
-
-	.ghibli-arch-flip-scene,
-	.ghibli-arch-flipper {
-		min-height: 490px;
 	}
 }
 
